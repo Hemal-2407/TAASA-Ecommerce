@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply font-sans bg-cream text-carbon antialiased;
+  }
+  h1, h2, h3 { @apply font-display; }
+}
+
+@layer components {
+  .btn-gold {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-gold-gradient text-navy font-semibold rounded-lg
+           transition-all duration-300 hover:shadow-lg hover:shadow-gold/30 hover:-translate-y-0.5 active:translate-y-0;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-6 py-3 border-2 border-gold text-gold font-semibold rounded-lg
+           transition-all duration-300 hover:bg-gold hover:text-navy hover:-translate-y-0.5;
+  }
+  .btn-navy {
+    @apply inline-flex items-center gap-2 px-6 py-3 bg-navy text-gold font-semibold rounded-lg
+           transition-all duration-300 hover:bg-slate hover:-translate-y-0.5;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden;
+  }
+  .section-padding { @apply py-16 md:py-24; }
+  .container-custom { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+  .heading-xl { @apply text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-tight; }
+  .heading-lg { @apply text-3xl md:text-4xl font-display font-bold; }
+  .heading-md { @apply text-2xl md:text-3xl font-display font-semibold; }
+  .gold-text   { @apply bg-gold-gradient bg-clip-text text-transparent; }
+  .divider-gold { @apply w-16 h-1 bg-gold-gradient rounded-full; }
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 
+           focus:ring-gold/30 focus:border-gold transition-all duration-200 bg-white;
+  }
+  .badge { @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold; }
+  .badge-gold { @apply badge bg-gold/10 text-gold-dark; }
+  .badge-green { @apply badge bg-green-100 text-green-700; }
+  .badge-red { @apply badge bg-red-100 text-red-700; }
+  .skeleton { @apply animate-pulse bg-gray-200 rounded; }
+}
+
+/* Swiper overrides */
+.swiper-pagination-bullet-active { background-color: #C9A84C !important; }
+.swiper-button-next, .swiper-button-prev { color: #C9A84C !important; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #A07830; }
+
+/* Page transitions */
+.page-enter { opacity: 0; transform: translateY(12px); }
+.page-enter-active { opacity: 1; transform: translateY(0); transition: opacity 0.3s, transform 0.3s; }
+
+/* Gold shimmer effect */
+.shimmer-gold {
+  background: linear-gradient(90deg, #C9A84C 25%, #E8C96D 50%, #C9A84C 75%);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* WhatsApp float button */
+.whatsapp-float {
+  @apply fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center
+         shadow-xl hover:scale-110 transition-transform duration-300 cursor-pointer;
+}
+
+/* Sticky header blur */
+.header-blur {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
